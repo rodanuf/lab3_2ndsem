@@ -19,14 +19,35 @@ fixed_array<T, N>::fixed_array(fixed_array<T, N> &&other)
 }
 
 template <typename T, std::size_t N>
+fixed_array<T, N>& fixed_array<T, N>::operator=(const fixed_array<T, N> &other)
+{
+    if (_array != other._array)
+    {
+        _array = other._array;
+    }
+
+    return *this;
+}
+
+template <typename T, std::size_t N>
 T& fixed_array<T, N>::operator[](std::size_t index)
 {
+    if (index > N || index < 0)
+    {
+        throw std::logic_error("index > N or index < 0");
+    }
+    
     return _array[index];
 }
 
 template <typename T, std::size_t N>
 const T& fixed_array<T, N>::operator[](std::size_t index) const
 {
+    if (index > N || index < 0)
+    {
+        throw std::logic_error("index > N or index < 0");
+    }
+
     return _array[index];
 }
 
