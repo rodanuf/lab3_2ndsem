@@ -1,4 +1,5 @@
 #include "../headers/fixed_array.hpp"
+#include <algorithm>
 
 template <typename T, std::size_t N>
 fixed_array<T, N>::fixed_array(const fixed_array<T, N> &other)
