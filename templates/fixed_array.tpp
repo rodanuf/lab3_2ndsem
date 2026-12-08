@@ -21,9 +21,9 @@ fixed_array<T, N>::fixed_array(fixed_array<T, N> &&other)
 template <typename T, std::size_t N>
 fixed_array<T, N>& fixed_array<T, N>::operator=(const fixed_array<T, N> &other)
 {
-    if (_array != other._array)
+    if (this != &other)
     {
-        _array = other._array;
+        std::copy_n(other._array, N, _array);
     }
 
     return *this;
